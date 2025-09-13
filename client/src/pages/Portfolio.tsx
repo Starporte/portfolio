@@ -145,27 +145,6 @@ export default function Portfolio() {
       featured: true
     },
     {
-      id: "nlp-bert-models",
-      title: "Advanced NLP & BERT Topic Modeling",
-      subtitle: "AI-powered insights for pharmaceutical marketing strategy",
-      description: "Developed sophisticated BERT-based topic modeling algorithms to extract actionable insights from social media discussions about acne treatments. The solution directly influences marketing strategy decisions through automated content analysis.",
-      image: stargateImage,
-      technologies: ["BERT", "Python", "Scikit-learn", "Topic Modeling", "Sentiment Analysis", "Medical Intelligence"],
-      metrics: [
-        { label: "Accuracy Improvement", value: "25%", icon: Brain, color: "bg-primary" },
-        { label: "Processing Speed", value: "80% faster", icon: Zap, color: "bg-chart-1" },
-        { label: "Coverage Areas", value: "All therapeutic", icon: Target, color: "bg-chart-3" },
-        { label: "Automation", value: "Fully automated", icon: TrendingUp, color: "bg-chart-2" }
-      ],
-      achievements: [
-        "Outperformed existing generic platforms for medical context understanding",
-        "Enabled automated identification of treatment discussion trends",
-        "Provided actionable insights for marketing strategy decisions",
-        "Clusterization of population on socials to track treatment habits"
-      ],
-      status: 'completed' as const
-    },
-    {
       id: "automated-reporting",
       title: "MSL Automated Reporting System",
       subtitle: "PowerPoint automation for Medical Science Liaison teams",
