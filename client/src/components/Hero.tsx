@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Mail, Phone, MapPin, Linkedin, Download } from "lucide-react"
 import { motion } from "framer-motion"
-import professionalHeadshot from '@assets/generated_images/Professional_headshot_for_portfolio_1c5ac6e0.png'
+import professionalHeadshot from '@assets/photo_identité_1757783787422.jpg'
 import heroBackground from '@assets/generated_images/Hero_background_pattern_a1db19d0.png'
 
 interface HeroProps {

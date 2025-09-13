@@ -6,7 +6,6 @@ import Education from "@/components/Education"
 import Header from "@/components/Header"
 import Footer from "@/components/Footer"
 import { TrendingUp, Users, Zap, Target, Database, Brain, Cloud, Code } from "lucide-react"
-import professionalHeadshot from '@assets/generated_images/Professional_headshot_for_portfolio_1c5ac6e0.png'
 import stargateImage from '@assets/generated_images/Stargate_platform_dashboard_mockup_5d367e9e.png'
 
 export default function Portfolio() {
