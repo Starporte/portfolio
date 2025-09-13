@@ -1,14 +1,16 @@
 import { Button } from "@/components/ui/button"
-import { Moon, Sun, Menu, Download, Mail } from "lucide-react"
+import { Moon, Sun, Menu, Download, Mail, Github, Linkedin } from "lucide-react"
 import { motion } from "framer-motion"
 import { useState, useEffect } from "react"
 
 interface HeaderProps {
   onContactClick?: () => void
   onDownloadCV?: () => void
+  githubUrl?: string
+  linkedinUrl?: string
 }
 
-export default function Header({ onContactClick, onDownloadCV }: HeaderProps) {
+export default function Header({ onContactClick, onDownloadCV, githubUrl, linkedinUrl }: HeaderProps) {
   const [isDark, setIsDark] = useState(false)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
@@ -104,6 +106,32 @@ export default function Header({ onContactClick, onDownloadCV }: HeaderProps) {
           <div className="flex items-center gap-2">
             {/* Desktop CTA Buttons */}
             <div className="hidden sm:flex items-center gap-2">
+              {githubUrl && (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => window.open(githubUrl, '_blank')}
+                  className="gap-2"
+                  data-testid="button-header-github"
+                >
+                  <Github className="w-4 h-4" />
+                  <span className="hidden md:inline">GitHub</span>
+                </Button>
+              )}
+              
+              {linkedinUrl && (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => window.open(linkedinUrl, '_blank')}
+                  className="gap-2"
+                  data-testid="button-header-linkedin"
+                >
+                  <Linkedin className="w-4 h-4" />
+                  <span className="hidden md:inline">LinkedIn</span>
+                </Button>
+              )}
+              
               <Button
                 variant="ghost"
                 size="sm"

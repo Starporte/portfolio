@@ -352,6 +352,8 @@ export default function Portfolio() {
       <Header 
         onContactClick={handleContact}
         onDownloadCV={handleDownloadCV}
+        githubUrl="https://github.com/Starporte/BERT-Said/tree/main"
+        linkedinUrl={contactInfo.linkedinUrl}
       />
       
       <main>
