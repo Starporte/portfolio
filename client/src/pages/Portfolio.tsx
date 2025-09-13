@@ -9,6 +9,7 @@ import { TrendingUp, Users, Zap, Target, Database, Brain, Cloud, Code } from "lu
 import stargateImage from '@assets/generated_images/Stargate_platform_dashboard_mockup_5d367e9e.png'
 import nlpPatientViewImage from '@assets/image_1757784459818.png'
 import sanofiLogo from '@assets/63ff83dfe641582b41f46f82_logo-sanofi_1757784187778.png'
+import expaceoLogo from '@assets/image_1757784521159.png'
 
 export default function Portfolio() {
   // Contact info for multiple components
@@ -99,6 +100,7 @@ export default function Portfolio() {
       id: "expaceo-developer",
       title: "Developer - Internship",
       company: "EXPACEO",
+      companyLogo: expaceoLogo,
       location: "France",
       period: "June 2021 - August 2021",
       duration: "2 months",
