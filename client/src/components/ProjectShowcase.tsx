@@ -1,8 +1,9 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { ExternalLink, TrendingUp, Users, Zap, Target } from "lucide-react"
+import { ExternalLink, TrendingUp, Users, Zap, Target, ChevronLeft, ChevronRight } from "lucide-react"
 import { motion } from "framer-motion"
+import { useState } from "react"
 
 interface ProjectMetric {
   label: string
@@ -17,6 +18,7 @@ interface Project {
   subtitle: string
   description: string
   image: string
+  images?: string[]
   technologies: string[]
   metrics: ProjectMetric[]
   achievements: string[]
@@ -29,9 +31,25 @@ interface ProjectShowcaseProps {
 }
 
 export default function ProjectShowcase({ projects }: ProjectShowcaseProps) {
+  const [currentImageIndex, setCurrentImageIndex] = useState<{[key: string]: number}>({})
+  
   const handleViewProject = (project: Project) => {
     console.log(`View project: ${project.title}`)
     // TODO: Implement project detail view
+  }
+  
+  const nextImage = (projectId: string, totalImages: number) => {
+    setCurrentImageIndex(prev => ({
+      ...prev,
+      [projectId]: ((prev[projectId] || 0) + 1) % totalImages
+    }))
+  }
+  
+  const prevImage = (projectId: string, totalImages: number) => {
+    setCurrentImageIndex(prev => ({
+      ...prev,
+      [projectId]: ((prev[projectId] || 0) - 1 + totalImages) % totalImages
+    }))
   }
 
   return (
@@ -93,15 +111,63 @@ export default function ProjectShowcase({ projects }: ProjectShowcaseProps) {
                     </div>
                   </div>
 
-                  {/* Project Image */}
+                  {/* Project Image(s) */}
                   <div className="relative overflow-hidden rounded-lg bg-muted">
-                    <img 
-                      src={project.image}
-                      alt={`${project.title} - Project Screenshot`}
-                      className="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-105"
-                      data-testid={`img-project-${project.id}`}
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent" />
+                    {project.images && project.images.length > 1 ? (
+                      <>
+                        <img 
+                          src={project.images[currentImageIndex[project.id] || 0]}
+                          alt={`${project.title} - Screenshot ${(currentImageIndex[project.id] || 0) + 1}`}
+                          className="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-105"
+                          data-testid={`img-project-${project.id}`}
+                        />
+                        
+                        {/* Image Navigation */}
+                        <div className="absolute inset-0 flex items-center justify-between p-2 opacity-0 hover:opacity-100 transition-opacity">
+                          <Button
+                            size="icon"
+                            variant="secondary"
+                            onClick={() => prevImage(project.id, project.images!.length)}
+                            className="h-8 w-8 bg-background/80 hover:bg-background/90"
+                            data-testid={`button-prev-image-${project.id}`}
+                          >
+                            <ChevronLeft className="h-4 w-4" />
+                          </Button>
+                          <Button
+                            size="icon"
+                            variant="secondary"
+                            onClick={() => nextImage(project.id, project.images!.length)}
+                            className="h-8 w-8 bg-background/80 hover:bg-background/90"
+                            data-testid={`button-next-image-${project.id}`}
+                          >
+                            <ChevronRight className="h-4 w-4" />
+                          </Button>
+                        </div>
+                        
+                        {/* Image Indicators */}
+                        <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 flex gap-1">
+                          {project.images.map((_, index) => (
+                            <div
+                              key={index}
+                              className={`w-2 h-2 rounded-full transition-colors ${
+                                index === (currentImageIndex[project.id] || 0) 
+                                  ? 'bg-primary' 
+                                  : 'bg-background/60'
+                              }`}
+                              data-testid={`indicator-${project.id}-${index}`}
+                            />
+                          ))}
+                        </div>
+                      </>
+                    ) : (
+                      <img 
+                        src={project.image}
+                        alt={`${project.title} - Project Screenshot`}
+                        className="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-105"
+                        data-testid={`img-project-${project.id}`}
+                      />
+                    )}
+                    <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent pointer-events-none" />
                   </div>
 
                   {/* Technologies */}

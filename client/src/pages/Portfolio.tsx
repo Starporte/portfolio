@@ -12,6 +12,9 @@ import sanofiLogo from '@assets/63ff83dfe641582b41f46f82_logo-sanofi_17577841877
 import expaceoLogo from '@assets/image_1757784521159.png'
 import epfLogo from '@assets/image_1757784531580.png'
 import aivancityLogo from '@assets/image_1757784561411.png'
+import mslReporting1 from '@assets/image_1757785301169.png'
+import mslReporting2 from '@assets/image_1757785303406.png'
+import mslReporting3 from '@assets/image_1757785305581.png'
 
 export default function Portfolio() {
   // Contact info for multiple components
@@ -149,7 +152,8 @@ export default function Portfolio() {
       title: "MSL Automated Reporting System",
       subtitle: "PowerPoint automation for Medical Science Liaison teams",
       description: "Created an intelligent automated PowerPoint reporting system for Medical Science Liaison teams, identifying key opinion leaders and trending topics from scientific congresses. The system processes data from multiple medical conferences to generate actionable insights.",
-      image: stargateImage,
+      image: mslReporting1,
+      images: [mslReporting1, mslReporting2, mslReporting3],
       technologies: ["Python", "PowerPoint Automation", "KPI Dashboards", "Data Visualization", "Medical Analytics"],
       metrics: [
         { label: "Congresses Analyzed", value: "22", icon: Users, color: "bg-chart-2" },
