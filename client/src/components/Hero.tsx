@@ -199,7 +199,7 @@ Tools: Confluence, Brandwatch API, PowerPoint Automation
             >
               <Button 
                 size="lg" 
-                onClick={() => window.open(githubUrl, '_blank')}
+                onClick={() => window.open('https://github.com/Starporte/BERT-Said/tree/main', '_blank')}
                 data-testid="button-github"
                 className="gap-2"
               >
