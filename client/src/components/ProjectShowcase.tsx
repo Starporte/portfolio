@@ -35,7 +35,8 @@ export default function ProjectShowcase({ projects }: ProjectShowcaseProps) {
   
   const handleViewProject = (project: Project) => {
     console.log(`View project: ${project.title}`)
-    // TODO: Implement project detail view
+    // Redirect to BERT-Said GitHub repository
+    window.open('https://github.com/Starporte/BERT-Said', '_blank')
   }
   
   const nextImage = (projectId: string, totalImages: number) => {
