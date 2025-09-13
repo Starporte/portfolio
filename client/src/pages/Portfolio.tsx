@@ -1,4 +1,5 @@
 import Hero from "@/components/Hero"
+import PersonalSection from "@/components/PersonalSection"
 import ExperienceTimeline from "@/components/ExperienceTimeline"
 import ProjectShowcase from "@/components/ProjectShowcase"
 import SkillsVisualization from "@/components/SkillsVisualization"
@@ -370,6 +371,11 @@ export default function Portfolio() {
             githubUrl={contactInfo.githubUrl}
             summary="Data Scientist with 2 years of experience at Sanofi and an MSc in AI for Business from Aivancity. Specialized in leveraging data analytics within pharmaceutical regulatory frameworks. Successfully reduced operational costs and improved decision-making through automated BI solutions."
           />
+        </section>
+
+        {/* Personal Section */}
+        <section id="about">
+          <PersonalSection />
         </section>
 
         {/* Experience Section */}
