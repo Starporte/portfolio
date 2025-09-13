@@ -16,11 +16,15 @@ import aivancityLogo from '@assets/image_1757784561411.png'
 export default function Portfolio() {
   // Contact info for multiple components
   const contactInfo = {
-    email: "Christian_said@outlook.fr",
-    phone: "+33 6 65 49 49 74",
-    location: "75014 Paris, France",
-    linkedinUrl: "https://www.linkedin.com/in/christian-said-973b28211/",
-    githubUrl: "https://github.com/christian-said"
+    name: "Christian Said",
+    title: "Data Scientist",
+    subtitle: "AI Engineer & Business Intelligence Specialist",
+    email: "christian.said@aivancity.ai", 
+    phone: "+33 6 95 31 12 18",
+    location: "Paris, France",
+    linkedinUrl: "https://www.linkedin.com/in/christian-said-a762b4198/",
+    githubUrl: "https://github.com/Starporte",
+    summary: "Passionate Data Scientist and AI Engineer with expertise in NLP, automation, and business intelligence. Currently pursuing advanced AI education while delivering impactful solutions in pharmaceutical and healthcare domains."
   }
 
   const handleContact = () => {
@@ -378,6 +382,7 @@ export default function Portfolio() {
             phone={contactInfo.phone}
             location={contactInfo.location}
             linkedinUrl={contactInfo.linkedinUrl}
+            githubUrl={contactInfo.githubUrl}
             summary="Data Scientist with 2 years of experience at Sanofi and an MSc in AI for Business from Aivancity. Specialized in leveraging data analytics within pharmaceutical regulatory frameworks. Successfully reduced operational costs and improved decision-making through automated BI solutions."
           />
         </section>

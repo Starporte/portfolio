@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
-import { Mail, Phone, MapPin, Linkedin, Download } from "lucide-react"
+import { Mail, Phone, MapPin, Linkedin, Download, Github } from "lucide-react"
 import { motion } from "framer-motion"
 import professionalHeadshot from '@assets/photo_identité_1757783787422.jpg'
 import heroBackground from '@assets/generated_images/Hero_background_pattern_a1db19d0.png'
@@ -13,6 +13,7 @@ interface HeroProps {
   phone: string
   location: string
   linkedinUrl: string
+  githubUrl: string
   summary: string
 }
 
@@ -24,6 +25,7 @@ export default function Hero({
   phone,
   location,
   linkedinUrl,
+  githubUrl,
   summary
 }: HeroProps) {
   const handleDownloadCV = () => {
@@ -138,6 +140,16 @@ export default function Hero({
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.8, duration: 0.6 }}
             >
+              <Button 
+                size="lg" 
+                onClick={() => window.open(githubUrl, '_blank')}
+                data-testid="button-github"
+                className="gap-2"
+              >
+                <Github className="w-4 h-4" />
+                GitHub
+              </Button>
+
               <Button 
                 size="lg" 
                 onClick={handleContact}
