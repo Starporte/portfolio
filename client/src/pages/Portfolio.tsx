@@ -23,7 +23,7 @@ export default function Portfolio() {
     title: "Data Scientist",
     subtitle: "AI Engineer & Business Intelligence Specialist",
     email: "christian_said@outlook.fr", 
-    phone: "+33 6 95 31 12 18",
+    phone: "+33 6 65 49 49 74",
     location: "Paris, France",
     linkedinUrl: "https://www.linkedin.com/in/christian-said-a762b4198/",
     githubUrl: "https://github.com/Starporte",
