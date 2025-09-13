@@ -38,7 +38,7 @@ export default function PersonalSection() {
                   </div>
                 </div>
                 <CardTitle className="text-2xl text-foreground">
-                  Passionate About People & Purpose
+                  Passionate About people
                 </CardTitle>
               </CardHeader>
               
