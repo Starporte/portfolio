@@ -35,8 +35,14 @@ export default function ProjectShowcase({ projects }: ProjectShowcaseProps) {
   
   const handleViewProject = (project: Project) => {
     console.log(`View project: ${project.title}`)
-    // Redirect to BERT-Said GitHub repository
-    window.open('https://github.com/Starporte/BERT-Said', '_blank')
+    // Redirect based on project type
+    if (project.id === 'pv-algorithm') {
+      // Pharmacovigilance project - redirect to research article
+      window.open('https://pmc.ncbi.nlm.nih.gov/articles/PMC11074401/#sec19', '_blank')
+    } else {
+      // Stargate platform - redirect to BERT-Said GitHub repository
+      window.open('https://github.com/Starporte/BERT-Said', '_blank')
+    }
   }
   
   const nextImage = (projectId: string, totalImages: number) => {
