@@ -30,7 +30,64 @@ export default function Hero({
 }: HeroProps) {
   const handleDownloadCV = () => {
     console.log('Download CV triggered')
-    // TODO: Implement CV download functionality
+    // Create and download a simple CV file
+    const cvContent = `
+CHRISTIAN SAID
+Data Scientist & E-Health Engineer
+AI for Business | 2+ Years at Sanofi
+
+Contact Information:
+Email: ${email}
+Phone: ${phone}
+Location: ${location}
+LinkedIn: ${linkedinUrl}
+GitHub: ${githubUrl}
+
+PROFESSIONAL EXPERIENCE
+
+Data Scientist - Apprenticeship | SANOFI (Sep 2024 - Current)
+• Stargate Platform Development: Engineered end-to-end data pipeline integrating Brandwatch API into AWS S3 Bucket
+• Advanced NLP & Topic Modeling: Leveraged BERT Topic NLP models for social media insights on acne treatments
+• Automated BI Reporting: Developed automated PowerPoint reporting system for Medical Science Liaison teams
+• Knowledge Management & Documentation: Authored Confluence documentation and standardized processes
+
+Projects Manager - Apprenticeship | SANOFI (Mar 2023 - Aug 2024)
+• Strategic Planning & Execution: Led cross-functional projects in pharmaceutical data analytics
+• Process Optimization: Streamlined data collection and reporting workflows
+• Stakeholder Management: Coordinated with medical and marketing teams
+
+Developer - Internship | EXPACEO (Apr 2022 - Jul 2022)
+• Mixed Reality Development: Developed immersive applications using Unity and C#
+• 3D Modeling & Animation: Created interactive 3D environments and user experiences
+
+EDUCATION
+
+MSc AI for Business | Aivancity (2024-2025) - Current
+• Business Intelligence & Data-Driven Decision Making
+• AI Ethics & Responsible Innovation
+
+E.Health Engineer | EPF Engineering School (2019-2024)
+• Generalist Engineer with major in E-Health
+• 6 months international experience in Czech Republic
+
+TECHNICAL SKILLS
+
+Programming: Python, SQL, R, C#, JavaScript
+Data Science: Scikit-learn, Pandas, NumPy, BERT, NLP
+Cloud & Infrastructure: AWS S3, PowerBI, GitHub
+Development: Unity, React, Node.js
+Tools: Confluence, Brandwatch API, PowerPoint Automation
+    `.trim()
+
+    const blob = new Blob([cvContent], { type: 'text/plain' })
+    const url = window.URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = 'Christian_Said_CV.txt'
+    document.body.appendChild(link)
+    link.click()
+    document.body.removeChild(link)
+    window.URL.revokeObjectURL(url)
   }
 
   const handleContact = () => {
