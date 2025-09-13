@@ -75,62 +75,63 @@ export default function Education({ education }: EducationProps) {
                 transition={{ duration: 0.6, delay: index * 0.2 }}
               >
                 <Card className="hover-elevate" data-testid={`card-education-${item.id}`}>
-                  <CardHeader className="space-y-4">
-                    <div className="flex items-start gap-4">
-                      <div className={`w-12 h-12 ${colorClass} rounded-xl flex items-center justify-center shrink-0`}>
-                        <IconComponent className="w-6 h-6 text-white" />
+                  <CardHeader className="space-y-6">
+                    {/* Large Institution Logo - Now the focal point */}
+                    <div className="flex justify-center">
+                      {item.institutionLogo ? (
+                        <img 
+                          src={item.institutionLogo}
+                          alt={`${item.institution} logo`}
+                          className="w-40 h-40 object-contain"
+                          data-testid={`logo-institution-${item.id}`}
+                        />
+                      ) : (
+                        <div className={`w-40 h-40 ${colorClass} rounded-xl flex items-center justify-center shrink-0`}>
+                          <IconComponent className="w-20 h-20 text-white" />
+                        </div>
+                      )}
+                    </div>
+                    
+                    {/* Education Details */}
+                    <div className="text-center space-y-4">
+                      <div className="flex flex-col items-center gap-2">
+                        <CardTitle className="text-xl text-foreground" data-testid={`text-degree-${item.id}`}>
+                          {item.degree}
+                        </CardTitle>
+                        <div className="flex gap-2">
+                          {item.status === 'current' && (
+                            <Badge variant="default" data-testid="badge-current-education">
+                              Current
+                            </Badge>
+                          )}
+                          <Badge 
+                            variant="outline" 
+                            className="capitalize"
+                            data-testid={`badge-type-${item.id}`}
+                          >
+                            {item.type}
+                          </Badge>
+                        </div>
                       </div>
                       
-                      <div className="flex-1 space-y-2">
-                        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                          <CardTitle className="text-xl text-foreground" data-testid={`text-degree-${item.id}`}>
-                            {item.degree}
-                          </CardTitle>
-                          <div className="flex gap-2">
-                            {item.status === 'current' && (
-                              <Badge variant="default" data-testid="badge-current-education">
-                                Current
-                              </Badge>
-                            )}
-                            <Badge 
-                              variant="outline" 
-                              className="capitalize"
-                              data-testid={`badge-type-${item.id}`}
-                            >
-                              {item.type}
-                            </Badge>
-                          </div>
+                      <div className="text-lg font-medium text-primary" data-testid={`text-institution-${item.id}`}>
+                        {item.institution}
+                      </div>
+                      
+                      {item.specialization && (
+                        <div className="text-muted-foreground" data-testid={`text-specialization-${item.id}`}>
+                          {item.specialization}
                         </div>
-                        
-                        <div className="flex items-center gap-3" data-testid={`text-institution-${item.id}`}>
-                          {item.institutionLogo && (
-                            <img 
-                              src={item.institutionLogo}
-                              alt={`${item.institution} logo`}
-                              className="w-10 h-10 object-contain"
-                              data-testid={`logo-institution-${item.id}`}
-                            />
-                          )}
-                          <div className="text-lg font-medium text-primary">
-                            {item.institution}
-                          </div>
+                      )}
+                      
+                      <div className="flex flex-col sm:flex-row gap-4 text-sm text-muted-foreground justify-center">
+                        <div className="flex items-center gap-2" data-testid={`text-period-${item.id}`}>
+                          <Calendar className="w-4 h-4" />
+                          <span>{item.period}</span>
                         </div>
-                        
-                        {item.specialization && (
-                          <div className="text-muted-foreground" data-testid={`text-specialization-${item.id}`}>
-                            {item.specialization}
-                          </div>
-                        )}
-                        
-                        <div className="flex flex-col sm:flex-row gap-4 text-sm text-muted-foreground">
-                          <div className="flex items-center gap-2" data-testid={`text-period-${item.id}`}>
-                            <Calendar className="w-4 h-4" />
-                            <span>{item.period}</span>
-                          </div>
-                          <div className="flex items-center gap-2" data-testid={`text-location-${item.id}`}>
-                            <MapPin className="w-4 h-4" />
-                            <span>{item.location}</span>
-                          </div>
+                        <div className="flex items-center gap-2" data-testid={`text-location-${item.id}`}>
+                          <MapPin className="w-4 h-4" />
+                          <span>{item.location}</span>
                         </div>
                       </div>
                     </div>
