@@ -11,6 +11,7 @@ import nlpPatientViewImage from '@assets/image_1757784459818.png'
 import sanofiLogo from '@assets/63ff83dfe641582b41f46f82_logo-sanofi_1757784187778.png'
 import expaceoLogo from '@assets/image_1757784521159.png'
 import epfLogo from '@assets/image_1757784531580.png'
+import aivancityLogo from '@assets/image_1757784561411.png'
 
 export default function Portfolio() {
   // Contact info for multiple components
@@ -326,6 +327,7 @@ export default function Portfolio() {
       id: "aivancity-msc",
       degree: "MSc AI for Business",
       institution: "Aivancity",
+      institutionLogo: aivancityLogo,
       location: "Paris, France",
       period: "2024-2025",
       status: 'current' as const,
