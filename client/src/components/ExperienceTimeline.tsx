@@ -14,6 +14,7 @@ interface Experience {
   id: string
   title: string
   company: string
+  companyLogo?: string
   location: string
   period: string
   duration: string
@@ -79,8 +80,17 @@ export default function ExperienceTimeline({ experiences }: ExperienceTimelinePr
                         </div>
                         
                         <div className="flex flex-col sm:flex-row gap-4 text-muted-foreground">
-                          <div className="flex items-center gap-2" data-testid={`text-company-${exp.id}`}>
-                            <Target className="w-4 h-4" />
+                          <div className="flex items-center gap-3" data-testid={`text-company-${exp.id}`}>
+                            {exp.companyLogo ? (
+                              <img 
+                                src={exp.companyLogo}
+                                alt={`${exp.company} logo`}
+                                className="w-6 h-6 object-contain"
+                                data-testid={`logo-company-${exp.id}`}
+                              />
+                            ) : (
+                              <Target className="w-4 h-4" />
+                            )}
                             <span className="font-medium">{exp.company}</span>
                           </div>
                           <div className="flex items-center gap-2" data-testid={`text-location-${exp.id}`}>

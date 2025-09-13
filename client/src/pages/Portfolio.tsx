@@ -7,6 +7,7 @@ import Header from "@/components/Header"
 import Footer from "@/components/Footer"
 import { TrendingUp, Users, Zap, Target, Database, Brain, Cloud, Code } from "lucide-react"
 import stargateImage from '@assets/generated_images/Stargate_platform_dashboard_mockup_5d367e9e.png'
+import sanofiLogo from '@assets/63ff83dfe641582b41f46f82_logo-sanofi_1757784187778.png'
 
 export default function Portfolio() {
   // Contact info for multiple components
@@ -35,6 +36,7 @@ export default function Portfolio() {
       id: "sanofi-data-scientist",
       title: "Data Scientist - Apprenticeship",
       company: "SANOFI",
+      companyLogo: sanofiLogo,
       location: "Paris, France",
       period: "Sep 2024 - Current",
       duration: "1 year",
@@ -68,6 +70,7 @@ export default function Portfolio() {
       id: "sanofi-project-manager",
       title: "Projects Manager - Apprenticeship",
       company: "SANOFI",
+      companyLogo: sanofiLogo,
       location: "Paris, France", 
       period: "Sep 2023 - Sep 2024",
       duration: "1 year",
