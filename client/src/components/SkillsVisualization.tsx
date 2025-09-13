@@ -1,6 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Progress } from "@/components/ui/progress"
 import { motion } from "framer-motion"
 import { Brain, Cloud, Code, Database, TrendingUp, Users } from "lucide-react"
 
@@ -78,24 +77,19 @@ export default function SkillsVisualization({
                         </CardTitle>
                       </div>
                     </CardHeader>
-                    <CardContent className="space-y-4">
-                      {category.skills.map((skill, skillIndex) => (
-                        <div key={skillIndex} className="space-y-2" data-testid={`skill-${category.id}-${skillIndex}`}>
-                          <div className="flex justify-between items-center">
-                            <span className="text-sm font-medium text-foreground">
-                              {skill.name}
-                            </span>
-                            <span className="text-xs text-muted-foreground">
-                              {skill.level}%
-                            </span>
-                          </div>
-                          <Progress 
-                            value={skill.level} 
-                            className="h-2"
-                            data-testid={`progress-${category.id}-${skillIndex}`}
-                          />
-                        </div>
-                      ))}
+                    <CardContent>
+                      <div className="flex flex-wrap gap-2">
+                        {category.skills.map((skill, skillIndex) => (
+                          <Badge 
+                            key={skillIndex}
+                            variant="secondary" 
+                            className="text-sm"
+                            data-testid={`skill-${category.id}-${skillIndex}`}
+                          >
+                            {skill.name}
+                          </Badge>
+                        ))}
+                      </div>
                     </CardContent>
                   </Card>
                 </motion.div>
