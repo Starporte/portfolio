@@ -47,27 +47,42 @@ export default function PersonalSection() {
                 <div className="space-y-4">
                   <div className="flex items-center justify-center gap-3">
                     <Users className="w-5 h-5 text-primary" />
-                    <h3 className="text-xl font-semibold text-foreground">Extrovert by Nature</h3>
+                    <h3 className="text-xl font-semibold text-foreground">ENFP Campaigner</h3>
                   </div>
                   <p className="text-center text-muted-foreground leading-relaxed">
-                    I'm an extrovert who truly loves connecting with people and exchanging ideas. 
+                    I'm an ENFP - an enthusiastic, creative, and sociable free spirit who can always find a reason to smile. 
+                    As a Campaigner, I truly love connecting with people and exchanging ideas. 
                     There's nothing more energizing to me than engaging conversations and building meaningful relationships 
                     with colleagues, clients, and collaborators from all walks of life.
                   </p>
                   
                   <div className="flex flex-col items-center gap-4">
-                    <Badge variant="secondary" className="text-sm px-4 py-2">
-                      Extroverted Personality Type
+                    <div className="flex flex-wrap justify-center gap-2">
+                      <Badge variant="secondary" className="text-sm px-3 py-1">
+                        Extraverted
+                      </Badge>
+                      <Badge variant="secondary" className="text-sm px-3 py-1">
+                        Intuitive
+                      </Badge>
+                      <Badge variant="secondary" className="text-sm px-3 py-1">
+                        Feeling
+                      </Badge>
+                      <Badge variant="secondary" className="text-sm px-3 py-1">
+                        Prospecting
+                      </Badge>
+                    </div>
+                    <Badge variant="default" className="text-sm px-4 py-2 font-semibold">
+                      ENFP - The Campaigner
                     </Badge>
                     <Button
                       variant="outline"
                       size="sm"
-                      onClick={() => window.open('https://www.16personalities.com/personality-types', '_blank')}
+                      onClick={() => window.open('https://www.16personalities.com/enfp-personality', '_blank')}
                       className="gap-2"
                       data-testid="button-personality-test"
                     >
                       <ExternalLink className="w-4 h-4" />
-                      Take the Personality Test
+                      Learn About ENFP Personality
                     </Button>
                   </div>
                 </div>
