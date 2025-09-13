@@ -16,6 +16,7 @@ import aivancityLogo from '@assets/image_1757784561411.png'
 import mslReporting1 from '@assets/image_1757785301169.png'
 import mslReporting2 from '@assets/image_1757785303406.png'
 import mslReporting3 from '@assets/image_1757785305581.png'
+import cvPdf from '@assets/Data Scientist_1757785685980.pdf'
 
 export default function Portfolio() {
   // Contact info for multiple components
@@ -38,8 +39,13 @@ export default function Portfolio() {
 
   const handleDownloadCV = () => {
     console.log('Download CV triggered')
-    // TODO: Implement CV download functionality
-    alert('CV download feature coming soon! Contact Christian directly for now.')
+    // Download the actual PDF CV
+    const link = document.createElement('a')
+    link.href = cvPdf
+    link.download = 'Christian_Said_CV.pdf'
+    document.body.appendChild(link)
+    link.click()
+    document.body.removeChild(link)
   }
 
   // Experience data
