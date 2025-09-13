@@ -22,7 +22,7 @@ export default function Portfolio() {
     name: "Christian Said",
     title: "Data Scientist",
     subtitle: "AI Engineer & Business Intelligence Specialist",
-    email: "christian.said@aivancity.ai", 
+    email: "christian_said@outlook.fr", 
     phone: "+33 6 95 31 12 18",
     location: "Paris, France",
     linkedinUrl: "https://www.linkedin.com/in/christian-said-a762b4198/",
