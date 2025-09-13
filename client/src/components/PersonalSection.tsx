@@ -47,7 +47,7 @@ export default function PersonalSection() {
                 <div className="space-y-4">
                   <div className="flex items-center justify-center gap-3">
                     <Users className="w-5 h-5 text-primary" />
-                    <h3 className="text-xl font-semibold text-foreground">ENFP Campaigner</h3>
+                    <h3 className="text-xl font-semibold text-foreground">Extraverted</h3>
                   </div>
                   <p className="text-center text-muted-foreground leading-relaxed">
                     I'm an ENFP - an enthusiastic, creative, and sociable free spirit who can always find a reason to smile. 
