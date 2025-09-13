@@ -7,6 +7,7 @@ interface EducationItem {
   id: string
   degree: string
   institution: string
+  institutionLogo?: string
   location: string
   period: string
   status: 'completed' | 'current'
@@ -101,8 +102,18 @@ export default function Education({ education }: EducationProps) {
                           </div>
                         </div>
                         
-                        <div className="text-lg font-medium text-primary" data-testid={`text-institution-${item.id}`}>
-                          {item.institution}
+                        <div className="flex items-center gap-3" data-testid={`text-institution-${item.id}`}>
+                          {item.institutionLogo && (
+                            <img 
+                              src={item.institutionLogo}
+                              alt={`${item.institution} logo`}
+                              className="w-10 h-10 object-contain"
+                              data-testid={`logo-institution-${item.id}`}
+                            />
+                          )}
+                          <div className="text-lg font-medium text-primary">
+                            {item.institution}
+                          </div>
                         </div>
                         
                         {item.specialization && (

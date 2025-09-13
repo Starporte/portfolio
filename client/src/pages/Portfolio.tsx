@@ -10,6 +10,7 @@ import stargateImage from '@assets/generated_images/Stargate_platform_dashboard_
 import nlpPatientViewImage from '@assets/image_1757784459818.png'
 import sanofiLogo from '@assets/63ff83dfe641582b41f46f82_logo-sanofi_1757784187778.png'
 import expaceoLogo from '@assets/image_1757784521159.png'
+import epfLogo from '@assets/image_1757784531580.png'
 
 export default function Portfolio() {
   // Contact info for multiple components
@@ -341,6 +342,7 @@ export default function Portfolio() {
       id: "epf-engineering",
       degree: "E.Health Engineer",
       institution: "EPF Engineering School",
+      institutionLogo: epfLogo,
       location: "France",
       period: "2019-2024",
       status: 'completed' as const,
