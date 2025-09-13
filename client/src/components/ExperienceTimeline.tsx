@@ -85,7 +85,7 @@ export default function ExperienceTimeline({ experiences }: ExperienceTimelinePr
                               <img 
                                 src={exp.companyLogo}
                                 alt={`${exp.company} logo`}
-                                className="w-20 h-20 object-contain"
+                                className="w-40 h-40 object-contain"
                                 data-testid={`logo-company-${exp.id}`}
                               />
                             ) : (
