@@ -7,6 +7,7 @@ import Header from "@/components/Header"
 import Footer from "@/components/Footer"
 import { TrendingUp, Users, Zap, Target, Database, Brain, Cloud, Code } from "lucide-react"
 import stargateImage from '@assets/generated_images/Stargate_platform_dashboard_mockup_5d367e9e.png'
+import nlpPatientViewImage from '@assets/image_1757784459818.png'
 import sanofiLogo from '@assets/63ff83dfe641582b41f46f82_logo-sanofi_1757784187778.png'
 
 export default function Portfolio() {
@@ -118,7 +119,7 @@ export default function Portfolio() {
       title: "Stargate Social Media Analytics Platform",
       subtitle: "End-to-end data pipeline for pharmaceutical social intelligence",
       description: "Engineered a comprehensive data pipeline integrating Brandwatch API into AWS S3, enabling daily monitoring across 8 therapeutic areas. Extended monitoring capabilities from a single source (Twitter) to 8 diverse social media platforms including Instagram, Reddit, and YouTube.",
-      image: stargateImage,
+      image: nlpPatientViewImage,
       technologies: ["Python", "BERT", "NLP", "AWS S3", "Brandwatch API", "Topic Modeling", "Sentiment Analysis"],
       metrics: [
         { label: "Cost Savings", value: "€50K", icon: TrendingUp, color: "bg-chart-2" },
