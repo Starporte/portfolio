@@ -71,9 +71,6 @@ export default function PersonalSection() {
                         Prospecting
                       </Badge>
                     </div>
-                    <Badge variant="default" className="text-sm px-4 py-2 font-semibold">
-                      ENFP - The Campaigner
-                    </Badge>
                     <Button
                       variant="outline"
                       size="sm"
